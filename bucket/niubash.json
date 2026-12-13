@@ -1,33 +1,35 @@
 {
-    "version": "0.10.13",
+    "version": "1.0.0",
     "description": "AI-native bash for humans and AI agents: real bash syntax and Unix commands on native Windows, no WSL and no MSYS",
     "homepage": "https://github.com/unixwin/niubash",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.13/winuxsh-win-x64.zip",
-            "hash": "c42bb4918e03efd73c9866a2a2fe848565e07eb24319bd8ab7df2d7c57f3245a",
-            "extract_dir": "winuxsh-v0.10.13-win-x64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.0/niubash-win-x64.zip",
+            "hash": "3cff01572228f14e9fdd2b8c5f978cfbc83b127c3d4b4e9ff92ab45110946343",
+            "extract_dir": "niubash-v1.0.0-win-x64"
         },
         "arm64": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.13/winuxsh-win-arm64.zip",
-            "hash": "92514c5b1f330f23b8ba796ad0514095328b6ada44ef54d33973ca6030a4e918",
-            "extract_dir": "winuxsh-v0.10.13-win-arm64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.0/niubash-win-arm64.zip",
+            "hash": "0b06113fcd9e4f923a6bc352a849bc5e2bb481a80f4667ad188d63a58fc9ec94",
+            "extract_dir": "niubash-v1.0.0-win-arm64"
         }
     },
-    "bin": "winuxsh.exe",
+    "bin": "niu.exe",
+    "notes": "Run 'niu setup' once to create the interactive rc (~/.niubashrc). Optional: run 'niu associate' to add Niubash to the Windows 'Open with' list for .sh and .bash files. Project docs: https://github.com/unixwin/niubash",
+    "pre_uninstall": "if ($cmd -eq 'uninstall') { & \"$dir\\niu.exe\" associate --remove --quiet }",
     "checkver": {
         "github": "https://github.com/unixwin/niubash"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/unixwin/niubash/releases/download/v$version/winuxsh-win-x64.zip",
-                "extract_dir": "winuxsh-v$version-win-x64"
+                "url": "https://github.com/unixwin/niubash/releases/download/v$version/niubash-win-x64.zip",
+                "extract_dir": "niubash-v$version-win-x64"
             },
             "arm64": {
-                "url": "https://github.com/unixwin/niubash/releases/download/v$version/winuxsh-win-arm64.zip",
-                "extract_dir": "winuxsh-v$version-win-arm64"
+                "url": "https://github.com/unixwin/niubash/releases/download/v$version/niubash-win-arm64.zip",
+                "extract_dir": "niubash-v$version-win-arm64"
             }
         }
     }
