@@ -1,18 +1,18 @@
 {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "AI-native bash for humans and AI agents: real bash syntax and Unix commands on native Windows, no WSL and no MSYS",
     "homepage": "https://github.com/unixwin/niubash",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.0/niubash-win-x64.zip",
-            "hash": "3cff01572228f14e9fdd2b8c5f978cfbc83b127c3d4b4e9ff92ab45110946343",
-            "extract_dir": "niubash-v1.0.0-win-x64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.1/niubash-win-x64.zip",
+            "hash": "32fde6b4e52f6cc620d5bf4e2a93f3b5929a6fa4c51292b440af8875181dd995",
+            "extract_dir": "niubash-v1.0.1-win-x64"
         },
         "arm64": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.0/niubash-win-arm64.zip",
-            "hash": "0b06113fcd9e4f923a6bc352a849bc5e2bb481a80f4667ad188d63a58fc9ec94",
-            "extract_dir": "niubash-v1.0.0-win-arm64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v1.0.1/niubash-win-arm64.zip",
+            "hash": "7b51cebddf808f270bb42cf2b55bee508cbb1853a32da70942959e4d98824a64",
+            "extract_dir": "niubash-v1.0.1-win-arm64"
         }
     },
     "bin": "niu.exe",
