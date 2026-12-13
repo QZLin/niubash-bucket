@@ -32,6 +32,12 @@ jobs:
           # The script inspects which versions the history already covers.
           fetch-depth: 0
 
+      - name: Configure git identity
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
       - name: Backfill bucket/niubash.json across the release history
         id: backfill
         shell: pwsh

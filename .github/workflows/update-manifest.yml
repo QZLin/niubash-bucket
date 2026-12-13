@@ -24,6 +24,12 @@ jobs:
       - name: Checkout bucket
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Configure git identity
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
       - name: Generate bucket/niubash.json
         id: manifest
         shell: pwsh
@@ -36,8 +42,6 @@ jobs:
         if: steps.manifest.outputs.changed == 'true'
         shell: pwsh
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- bucket/niubash.json
           git commit -m "niubash: update manifest to ${{ steps.manifest.outputs.version }}"
           git push
