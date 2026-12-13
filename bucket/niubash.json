@@ -1,18 +1,18 @@
 {
-    "version": "0.10.1",
+    "version": "0.10.2",
     "description": "AI-native bash for humans and AI agents: real bash syntax and Unix commands on native Windows, no WSL and no MSYS",
     "homepage": "https://github.com/unixwin/niubash",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.1/winuxsh-win-x64.zip",
-            "hash": "8c2290eae479fe1c9c64dc8b2a15f7fdb18d8b84597c828bbbe3e0e0dd653fc1",
-            "extract_dir": "winuxsh-v0.10.1-win-x64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.2/winuxsh-win-x64.zip",
+            "hash": "00f1a773aa4630c61c610d6dec5b912f02edb64a5e3e483f751cecfb502452f0",
+            "extract_dir": "winuxsh-v0.10.2-win-x64"
         },
         "arm64": {
-            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.1/winuxsh-win-arm64.zip",
-            "hash": "3e555308a28cfa8f31457007da6259f75a0ebc0e44d69b5d4cddd3ad2a1aee4f",
-            "extract_dir": "winuxsh-v0.10.1-win-arm64"
+            "url": "https://github.com/unixwin/niubash/releases/download/v0.10.2/winuxsh-win-arm64.zip",
+            "hash": "cf4d6f3d80babfb27848ba4b8d7149edb7b4a85caee2994394f0953e4805d523",
+            "extract_dir": "winuxsh-v0.10.2-win-arm64"
         }
     },
     "bin": "winuxsh.exe",
