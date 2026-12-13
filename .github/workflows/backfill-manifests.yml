@@ -1,0 +1,47 @@
+name: Backfill manifests
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Only backfill releases at or after this version, e.g. 1.0.0 (empty = the whole history)'
+        required: false
+        default: ''
+        type: string
+      force:
+        description: 'Regenerate manifests that are already in the git history'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: niubash-bucket-manifests
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    name: Backfill niubash history
+    runs-on: windows-latest
+    steps:
+      - name: Checkout bucket
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The script inspects which versions the history already covers.
+          fetch-depth: 0
+
+      - name: Backfill bucket/niubash.json across the release history
+        id: backfill
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NIUBASH_SINCE: ${{ inputs.since }}
+          NIUBASH_FORCE: ${{ inputs.force }}
+        run: ./scripts/backfill-manifests.ps1
+
+      - name: Push commits
+        if: steps.backfill.outputs.commits != '' && steps.backfill.outputs.commits != '0'
+        shell: pwsh
+        run: git push
